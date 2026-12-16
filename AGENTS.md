@@ -3,19 +3,27 @@
 Read this file at the start of every session. Keep it short and correct; update it when the project changes.
 
 ## Project
-<!-- One or two sentences: what the app does and for whom. Link SPEC.md. -->
+Club Events Platform is a web application where student club
+organizers manage events and members browse, register for
+and cancel their registrations for events with limited capacity.
 See `SPEC.md` for goals, non-goals and acceptance criteria.
 
 ## Commands
-<!-- How to install, run, test. Keep these exact and working. -->
-- Install: 
-- Run: 
-- Test: 
-- Coverage: 
-- MCP server: 
+- Install: dotnet restore ClubEvents.slnx
+- Run: dotnet run --project src/ClubEvents/ClubEvents.csproj
+- Test: dotnet test tests/ClubEvents.Tests/ClubEvents.Tests.csproj
+- Coverage:
+- MCP server: npm run --silent mcp
 
 ## Conventions
-<!-- Folder layout, naming, where business rules live, how errors are returned to the client. -->
+- Application code is located in `src/ClubEvents/`.
+- Automated tests are located in `tests/ClubEvents.Tests/`.
+- The MCP server is located in `mcp-server/`.
+- Follow standard C# naming conventions.
+- Controllers handle HTTP requests and delegate business logic to services.
+- Services enforce authorization, event capacity and registration rules.
+- Database access is handled through Entity Framework Core.
+- Errors are returned with appropriate HTTP status codes and human-readable messages.
 
 ## Layers
 <!-- Fill in the file or folder for each layer. -->
@@ -30,7 +38,7 @@ that talks to the database directly is a second, unguarded way into your data: n
 
 ## The model feature
 <!-- Provider, env var, and the call site. -->
-- The provider is named in exactly one file: 
+- The provider is named in exactly one file:
 - The key comes from an environment variable and is never committed or logged.
 - Every call has a timeout and a deterministic fallback, so the app still works when the provider is down or rate-limited.
 - The model's output is re-checked against real data before anything is saved or shown.
