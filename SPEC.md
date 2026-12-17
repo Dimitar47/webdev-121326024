@@ -50,9 +50,7 @@ Club events
 | register_for_event | Registers the authenticated member for an event if available places remain and the member is not already registered. | Authenticated members |
 
 ## UI
-<!-- Stack, and the three or more screens. The graded checklist lives in docs/UI.md. -->
-- Stack: ASP.NET Core MVC with C#, Razor Views, HTML, CSS and Bootstrap. SQLite is used as the relational database with Entity Framework Core. Authentication uses ASP.NET Core Identity and Google OAuth.
-- Screens:
+<!--
   1. Login and registration – users can sign in with email and password or Google, and create an account.
   2. Events list – authenticated users can browse published events and see their dates, locations and available places.
   3. Event details – users can view full event information and register or cancel their registration.
